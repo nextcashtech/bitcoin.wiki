@@ -1,10 +1,10 @@
 Here are a list of things that need to be implemented, or improved.
 
 * Finish consensus rules. Sig Ops limits are not implemented at all. Other rules need to be checked to make sure none are missing.
-* Update transaction output and address data sets to have a quick save feature in which cache files contain flags and a full re-indexing is not required to shut down.
-* Transactions shouldn't verify into the mempool if another transaction already in the mempool spends the same UTXO.
-* Remote procedure calls. A system that can be called from another process to request information about the chain. Initially this would be used by a web site to display information. Then possibly as a service to securely verify transactions for client software. Probably implemented as a listener on another port with a special implementation specific command protocol.
 * Compact blocks.
+* Update transaction output and address data sets to have a quick save feature in which cache files contain flags and a full re-indexing is not required to shut down.
+* Update transaction outputs and address data sets to be able to save individual subsets without having to lock the whole set. This requires the quick save feature and a "recovery" mode in case there is a crash when only part of the data is saved.
+* Transactions shouldn't verify into the mempool if another transaction already in the mempool spends the same UTXO.
 * Fully implement version message nonce checking. Right now it is just a random nonce sent. I think it is supposed to give the same nonce to every connection. Then use the nonce to ensure none of the incoming peers are the same as outgoing peers.
 * Figure out how to determine IP address to the world and automatically update it.
 * Mempool inventory sending/receiving.
