@@ -4,6 +4,7 @@ Here are a list of things that need to be implemented, or improved.
 * Compact blocks.
 * Update transaction output and address data sets to have a quick save feature in which cache files contain flags and a full re-indexing is not required to shut down.
 * Update transaction outputs and address data sets to be able to save individual subsets without having to lock the whole set. This requires the quick save feature and a "recovery" mode in case there is a crash when only part of the data is saved.
+* Update transaction outputs and address data sets to have multi-threaded save mode. So different "subsets" can be saved in different threads simultaneously.
 * Transactions shouldn't verify into the mempool if another transaction already in the mempool spends the same UTXO.
 * Fully implement version message nonce checking. Right now it is just a random nonce sent. I think it is supposed to give the same nonce to every connection. Then use the nonce to ensure none of the incoming peers are the same as outgoing peers.
 * Figure out how to determine IP address to the world and automatically update it.
