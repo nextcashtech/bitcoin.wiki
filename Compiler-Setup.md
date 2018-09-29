@@ -1,12 +1,33 @@
-1. Download both repositories.
+This is currently only known to run on Linux. Anything else might be more difficult to setup.
+You may have to install some C++ compiler packages to get everything to work.
 
-[NextCash Base](https://github.com/nextcashtech/nextcash)  
-[NextCash Bitcoin](https://github.com/nextcashtech/bitcoin)
+1. Download both repositories into side by side directories.
 
-2. Download a repository containing secp256k1. I used Bitcoin ABC's repository. Pieter Wuille implemented the secp256k1 code.
+git clone git@github.com:nextcashtech/bitcoin.git
 
-[Bitcoin ABC secp256k1](https://github.com/Bitcoin-ABC/bitcoin-abc/tree/master/src/secp256k1)
+git clone git@github.com:nextcashtech/nextcash.git
 
-3. Build the NextCash Base and secp256k1 libraries. Update the NextCash Bitcoin makefile to reference your locations for those libraries.
+2. Build the NextCash Base library.
 
-4. You should be ready to build from the makefile.
+cd nextcash
+make all
+cd ..
+
+3. Build the NextCash Bitcoin executable.
+
+cd bitcoin
+make release
+
+4. Create the running directory and give the user write/execute access.
+
+sudo mkdir /var/bitcoin/mainnet
+sudo chown [username] /var/bitcoin/mainnet
+
+5. Start the daemon from the bitcoin directory. I haven't created a service file to have it start and stop automatically with the system. So it must be manually done. The -v parameter is for verbose logging. There are more command line and configuration options that are not documented yet.
+
+./bitcoin start -v
+
+6. Stop the daemon before shutting down or restarting.
+
+./bitcoin stop
+
